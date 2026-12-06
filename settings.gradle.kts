@@ -10,3 +10,4 @@ dependencyResolutionManagement {
 }
 
 include("order-consumer")
+include("order-api")

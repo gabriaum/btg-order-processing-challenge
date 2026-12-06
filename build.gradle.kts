@@ -11,7 +11,6 @@ subprojects {
     dependencies {
         add("implementation", "org.springframework.boot:spring-boot-starter-data-jpa")
         add("implementation", "org.springframework.boot:spring-boot-starter-webmvc")
-        add("implementation", "org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
         add("runtimeOnly", "com.mysql:mysql-connector-j")
 

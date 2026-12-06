@@ -9,4 +9,22 @@ description = "Consume messages from the queue, validate, calculate values, and 
 dependencies {
     implementation("org.springframework.amqp:spring-rabbit")
     implementation("org.springframework.boot:spring-boot-starter-amqp")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+}
+
+tasks {
+    bootJar {
+        archiveFileName.set("order-consumer.jar")
+    }
+}
+
+val exportDockerJar by tasks.registering(Copy::class) {
+    dependsOn(tasks.bootJar)
+    from(tasks.bootJar.flatMap { it.archiveFile })
+    into(projectDir)
+}
+
+tasks.build {
+    finalizedBy(exportDockerJar)
 }

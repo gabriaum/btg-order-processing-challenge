@@ -34,9 +34,13 @@ public class OrderMapper {
     }
 
     public CustomerOrders toCustomerOrders(String customerId, List<OrderEntity> entities) {
+        return toCustomerOrders(customerId, (long) entities.size(), entities);
+    }
+
+    public CustomerOrders toCustomerOrders(String customerId, Long totalOrders, List<OrderEntity> entities) {
         return new CustomerOrders(
                 customerId,
-                (long) entities.size(),
+                totalOrders,
                 entities.stream()
                         .map(this::toOrder)
                         .toList()

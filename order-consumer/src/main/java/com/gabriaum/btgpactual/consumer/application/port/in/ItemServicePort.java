@@ -6,5 +6,4 @@ import java.util.List;
 
 public interface ItemServicePort {
     List<Item> process(String orderId, List<Item> item);
-    Item process(Item item);
 }

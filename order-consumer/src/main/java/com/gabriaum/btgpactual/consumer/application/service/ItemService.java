@@ -24,12 +24,4 @@ public class ItemService implements ItemServicePort {
         log.info("Saved entities: {}", entities);
         return entities;
     }
-
-    @Override
-    public Item process(Item item) {
-        log.info("Processing item: {}", item);
-        Item entity = repository.save(item);
-        log.info("Saved entity: {}", entity);
-        return entity;
-    }
 }

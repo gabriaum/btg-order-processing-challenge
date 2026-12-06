@@ -16,3 +16,9 @@ spring:
 springdoc:
   swagger-ui:
     url: ${SWAGGER_UI_URL:/openapi.yaml}
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  allowed-methods: ${CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,OPTIONS}
+  allowed-headers: ${CORS_ALLOWED_HEADERS:Content-Type,Authorization}
+  allow-credentials: ${CORS_ALLOW_CREDENTIALS:true}

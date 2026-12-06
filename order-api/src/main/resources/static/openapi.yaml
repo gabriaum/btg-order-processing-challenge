@@ -1,0 +1,210 @@
+openapi: 3.0.3
+info:
+  title: Order API
+  description: Provides HTTP queries for persisted orders
+  version: 1.0.0
+
+tags:
+  - name: Orders
+    description: Operations related to orders
+
+paths:
+  /api/v1/orders/total:
+    get:
+      operationId: getTotalOrders
+      summary: Get the total number and total value of all orders
+      tags:
+        - Orders
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TotalOrders'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/v1/customers/{customer-id}/orders/count:
+    get:
+      operationId: getCustomerTotalOrders
+      summary: Get the number and total value of orders for a specific customer
+      tags:
+        - Orders
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TotalOrders'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/v1/customers/{customer-id}/orders:
+    get:
+      operationId: getCustomerOrders
+      summary: Get the orders of a customer
+      tags:
+        - Orders
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+        - name: page
+          in: query
+          description: Zero-based page index
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          description: Number of orders per page
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerOrdersResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  parameters:
+    CustomerId:
+      name: customer-id
+      in: path
+      description: Customer identifier
+      required: true
+      schema:
+        type: string
+
+  responses:
+    BadRequest:
+      description: Bad Request
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    NotFound:
+      description: Not Found
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    InternalServerError:
+      description: Internal Server Error
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+
+  schemas:
+    CustomerOrdersResponse:
+      type: object
+      required:
+        - codigoCliente
+        - totalPedidos
+        - pedidos
+      properties:
+        codigoCliente:
+          type: string
+        totalPedidos:
+          type: integer
+          format: int64
+        pedidos:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderResponse'
+
+    OrderResponse:
+      type: object
+      required:
+        - codigoPedido
+        - valorTotal
+        - dataRecebimento
+        - itens
+      properties:
+        codigoPedido:
+          type: string
+        valorTotal:
+          type: number
+          example: 149.90
+        dataRecebimento:
+          type: string
+          format: date-time
+        itens:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemResponse'
+
+    OrderItemResponse:
+      type: object
+      required:
+        - produto
+        - quantidade
+        - valorUnitario
+        - valorTotal
+      properties:
+        produto:
+          type: string
+        quantidade:
+          type: integer
+          format: int32
+          minimum: 1
+        valorUnitario:
+          type: number
+          example: 49.90
+        valorTotal:
+          type: number
+          example: 149.70
+
+    TotalOrders:
+      type: object
+      required:
+        - totalPedidos
+        - valorTotal
+      properties:
+        totalPedidos:
+          type: integer
+          format: int64
+        valorTotal:
+          type: number
+          example: 1520.75
+
+    ProblemDetail:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri
+          default: about:blank
+        title:
+          type: string
+          example: Resource not found
+        status:
+          type: integer
+          format: int32
+          example: 404
+        detail:
+          type: string
+          example: 'Order not found: 123'
+        instance:
+          type: string
+          format: uri-reference
+          example: /api/v1/customers/123/orders

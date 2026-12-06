@@ -6,5 +6,4 @@ import java.util.List;
 
 public interface ItemRepositoryAdapterPort {
     List<Item> saveAll(String orderId, Iterable<Item> items);
-    Item save(Item item);
 }

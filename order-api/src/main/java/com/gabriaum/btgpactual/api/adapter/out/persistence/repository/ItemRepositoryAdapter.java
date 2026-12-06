@@ -1,8 +1,6 @@
 package com.gabriaum.btgpactual.api.adapter.out.persistence.repository;
 
 import com.gabriaum.btgpactual.api.adapter.out.persistence.mapper.ItemMapper;
-import com.gabriaum.btgpactual.api.adapter.out.persistence.repository.ItemRepository;
-import com.gabriaum.btgpactual.api.adapter.out.persistence.repository.OrderRepository;
 import com.gabriaum.btgpactual.api.application.port.out.persistence.ItemRepositoryAdapterPort;
 import com.gabriaum.btgpactual.api.domain.model.Item;
 import lombok.RequiredArgsConstructor;
@@ -33,16 +31,5 @@ public class ItemRepositoryAdapter implements ItemRepositoryAdapterPort {
                 .stream()
                 .map(itemMapper::toItem)
                 .toList();
-    }
-
-    @Override
-    public Item save(Item item) {
-        var itemEntity = itemMapper.toItemEntity(item);
-        var order = orderRepository.findById(itemEntity.getOrder().getId())
-                .orElseThrow(() -> new RuntimeException("Order not found"));
-
-        itemEntity.setOrder(order);
-        var savedEntity = repository.save(itemEntity);
-        return itemMapper.toItem(savedEntity);
     }
 }

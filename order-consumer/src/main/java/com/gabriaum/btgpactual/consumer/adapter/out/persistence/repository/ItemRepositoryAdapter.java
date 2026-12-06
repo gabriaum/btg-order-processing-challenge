@@ -32,15 +32,4 @@ public class ItemRepositoryAdapter implements ItemRepositoryAdapterPort {
                 .map(itemMapper::toItem)
                 .toList();
     }
-
-    @Override
-    public Item save(Item item) {
-        var itemEntity = itemMapper.toItemEntity(item);
-        var order = orderRepository.findById(itemEntity.getOrder().getId())
-                .orElseThrow(() -> new RuntimeException("Order not found"));
-
-        itemEntity.setOrder(order);
-        var savedEntity = repository.save(itemEntity);
-        return itemMapper.toItem(savedEntity);
-    }
 }

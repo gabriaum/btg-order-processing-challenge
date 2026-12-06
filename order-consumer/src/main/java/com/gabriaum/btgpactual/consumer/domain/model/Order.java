@@ -12,6 +12,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Order {
+    private Long id;
     private String codigoPedido;
     private String codigoCliente;
     private List<Item> itens;

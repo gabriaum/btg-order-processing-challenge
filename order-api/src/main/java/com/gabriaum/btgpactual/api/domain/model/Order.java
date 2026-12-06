@@ -5,8 +5,8 @@ import java.util.List;
 
 public record Order(
         Long id,
-        String codigoPedido,
-        String codigoCliente,
-        LocalDateTime dataPedido,
-        List<Item> itens
+        String orderId,
+        String customerId,
+        LocalDateTime createdAt,
+        List<Item> items
 ) {}

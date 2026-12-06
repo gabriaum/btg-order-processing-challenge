@@ -1,6 +1,5 @@
 package com.gabriaum.btgpactual.api.adapter.out.persistence;
 
-import com.gabriaum.btgpactual.api.adapter.out.persistence.OrderEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
@@ -35,10 +34,4 @@ public class ItemEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.ALL)
     private OrderEntity order;
-
-    @PrePersist
-    public void prePersist() {
-        if (this.quantity == null)
-            this.quantity = 1;
-    }
 }

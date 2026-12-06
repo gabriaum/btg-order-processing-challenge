@@ -12,10 +12,10 @@ import java.util.List;
 public class ItemMapper {
     public ItemEntity toItemEntity(Item item) {
         ItemEntity entity = new ItemEntity();
-        entity.setName(item.produto());
-        entity.setQuantity(item.quantidade());
-        entity.setUnitPrice(item.preco());
-        entity.setTotalPrice(item.preco().multiply(new BigDecimal(item.quantidade())));
+        entity.setName(item.product());
+        entity.setQuantity(item.quantity());
+        entity.setUnitPrice(item.unitPrice());
+        entity.setTotalPrice(item.totalPrice());
         return entity;
     }
 
@@ -31,7 +31,8 @@ public class ItemMapper {
         return new Item(
                 entity.getName(),
                 entity.getQuantity(),
-                entity.getUnitPrice()
+                entity.getUnitPrice(),
+                entity.getTotalPrice()
         );
     }
 }

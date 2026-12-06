@@ -15,8 +15,8 @@ public class OrderMapper {
 
     public OrderEntity toOrderEntity(Order order) {
         OrderEntity entity = new OrderEntity();
-        entity.setOrderId(order.codigoPedido());
-        entity.setCustomerId(order.codigoCliente());
+        entity.setOrderId(order.orderId());
+        entity.setCustomerId(order.customerId());
         return entity;
     }
 

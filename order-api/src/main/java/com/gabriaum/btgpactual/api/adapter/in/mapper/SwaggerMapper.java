@@ -34,6 +34,7 @@ public class SwaggerMapper {
         response.setCodigoPedido(order.orderId());
         response.setDataRecebimento(order.createdAt().atOffset(ZoneOffset.UTC));
         response.setItens(order.items().stream().map(this::toOrderItemResponse).toList());
+        response.setValorTotal(order.items().stream().map(Item::totalPrice).reduce(BigDecimal.ZERO, BigDecimal::add));
         return response;
     }
 

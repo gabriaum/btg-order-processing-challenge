@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
 public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
-    Boolean existsByOrderId(String orderId);
+    boolean existsByOrderId(String orderId);
     Optional<OrderEntity> findByOrderId(String orderId);
 }

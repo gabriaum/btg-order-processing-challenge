@@ -22,7 +22,7 @@ public class OrderRepositoryAdapter implements OrderRepositoryAdapterPort {
     }
 
     @Override
-    public Boolean existsByOrderId(String orderId) {
+    public boolean existsByOrderId(String orderId) {
         return repository.existsByOrderId(orderId);
     }
 }

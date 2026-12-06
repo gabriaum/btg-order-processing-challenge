@@ -4,5 +4,5 @@ import com.gabriaum.btgpactual.consumer.domain.model.Order;
 
 public interface OrderRepositoryAdapterPort {
     Order save(Order order);
-    Boolean existsByOrderId(String orderId);
+    boolean existsByOrderId(String orderId);
 }

@@ -30,11 +30,12 @@ public class OrderRepositoryAdapter implements OrderRepositoryAdapterPort {
 
     @Override
     public CustomerOrders getCustomerOrders(String customerId, Integer page, Integer size) {
-        var orders = repository.findAllByCustomerIdOrderByCreatedAtDesc(customerId, PageRequest.of(page, size));
-        if (orders.isEmpty())
+        var totalOrders = repository.countByCustomerId(customerId);
+        if (totalOrders == 0)
             throw new CustomerNotFoundException(customerId);
 
-        return orderMapper.toCustomerOrders(customerId, orders);
+        var orders = repository.findAllByCustomerIdOrderByCreatedAtDesc(customerId, PageRequest.of(page, size));
+        return orderMapper.toCustomerOrders(customerId, totalOrders, orders);
     }
 
     @Override

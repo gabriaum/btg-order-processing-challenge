@@ -18,6 +18,11 @@ public class OrderService implements OrderServicePort {
     }
 
     @Override
+    public CustomerOrders getCustomerOrders(String customerId, Integer page, Integer size) {
+        return repository.getCustomerOrders(customerId, page, size);
+    }
+
+    @Override
     public TotalOrders getTotalOrders(String customerId) {
         return repository.getTotalOrders(customerId);
     }

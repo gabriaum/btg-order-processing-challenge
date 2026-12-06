@@ -3,6 +3,9 @@ package com.gabriaum.btgpactual.consumer.adapter.out.persistence.repository;
 import com.gabriaum.btgpactual.consumer.adapter.out.persistence.OrderEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Optional;
+
 public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     Boolean existsByOrderId(String orderId);
+    Optional<OrderEntity> findByOrderId(String orderId);
 }

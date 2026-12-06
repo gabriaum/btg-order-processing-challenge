@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Table(name = "TB_ITMS")
 @Entity
@@ -31,6 +32,8 @@ public class ItemEntity {
 
     @Column(name = "ttl_prc", nullable = false)
     private BigDecimal totalPrice;
+
+    private LocalDateTime createdAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.ALL)
     private OrderEntity order;

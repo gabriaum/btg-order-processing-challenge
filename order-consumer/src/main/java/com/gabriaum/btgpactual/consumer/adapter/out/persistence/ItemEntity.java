@@ -33,8 +33,6 @@ public class ItemEntity {
     @Column(name = "ttl_prc", nullable = false)
     private BigDecimal totalPrice;
 
-    private LocalDateTime createdAt;
-
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private OrderEntity order;
 

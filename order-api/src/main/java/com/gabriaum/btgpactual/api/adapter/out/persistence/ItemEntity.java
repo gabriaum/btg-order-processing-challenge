@@ -32,6 +32,6 @@ public class ItemEntity {
     @Column(name = "ttl_prc", nullable = false)
     private BigDecimal totalPrice;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private OrderEntity order;
 }

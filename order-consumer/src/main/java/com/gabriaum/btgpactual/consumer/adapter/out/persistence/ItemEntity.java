@@ -35,7 +35,7 @@ public class ItemEntity {
 
     private LocalDateTime createdAt;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private OrderEntity order;
 
     @PrePersist

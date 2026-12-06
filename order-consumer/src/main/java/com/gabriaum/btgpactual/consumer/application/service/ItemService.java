@@ -18,9 +18,9 @@ public class ItemService implements ItemServicePort {
 
     @Override
     @Transactional
-    public List<Item> process(List<Item> item) {
+    public List<Item> process(String orderId, List<Item> item) {
         log.info("Processing items: {}", item);
-        List<Item> entities = repository.saveAll(item);
+        List<Item> entities = repository.saveAll(orderId, item);
         log.info("Saved entities: {}", entities);
         return entities;
     }

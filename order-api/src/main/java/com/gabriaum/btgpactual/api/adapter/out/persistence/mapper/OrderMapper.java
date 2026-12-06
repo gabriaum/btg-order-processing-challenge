@@ -25,6 +25,7 @@ public class OrderMapper {
                 entity.getId(),
                 entity.getOrderId(),
                 entity.getCustomerId(),
+                entity.getCreatedAt(),
                 entity.getItems()
                         .stream()
                         .map(itemMapper::toItem)

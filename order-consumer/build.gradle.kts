@@ -19,12 +19,12 @@ tasks {
     }
 }
 
-val exportDockerJar by tasks.registering(Copy::class) {
+val exportDockerJar = tasks.register<Copy>("exportDockerJar") {
     dependsOn(tasks.bootJar)
     from(tasks.bootJar.flatMap { it.archiveFile })
     into(projectDir)
 }
 
-tasks.build {
+tasks.named("build") {
     finalizedBy(exportDockerJar)
 }

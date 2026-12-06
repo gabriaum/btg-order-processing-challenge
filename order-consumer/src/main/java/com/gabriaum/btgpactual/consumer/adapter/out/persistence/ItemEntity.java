@@ -1,7 +1,7 @@
 package com.gabriaum.btgpactual.consumer.adapter.out.persistence;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,7 +23,7 @@ public class ItemEntity {
     @Column(name = "itm_id", nullable = false)
     private String name;
 
-    @Size(min = 1)
+    @Min(1)
     private Integer quantity;
 
     @Column(name = "unit_prc", nullable = false)

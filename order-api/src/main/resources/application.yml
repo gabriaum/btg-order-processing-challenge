@@ -12,3 +12,7 @@ spring:
     hibernate:
       ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
     open-in-view: false
+
+springdoc:
+  swagger-ui:
+    url: ${SWAGGER_UI_URL:/openapi.yaml}

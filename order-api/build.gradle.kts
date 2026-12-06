@@ -16,7 +16,7 @@ dependencies {
 val openApiGeneratedDir = layout.buildDirectory.dir("generated/openapi").get().asFile.path
 tasks.named<GenerateTask>("openApiGenerate") {
     generatorName.set("spring")
-    inputSpec.set(layout.projectDirectory.file("src/main/resources/openapi.yaml").asFile.absolutePath)
+    inputSpec.set(layout.projectDirectory.file("src/main/resources/static/openapi.yaml").asFile.absolutePath)
     outputDir.set(openApiGeneratedDir)
     apiPackage.set("com.gabriaum.btgpactual.adapter.in.web.generated.api")
     modelPackage.set("com.gabriaum.btgpactual.adapter.in.web.generated.model")

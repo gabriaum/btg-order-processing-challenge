@@ -8,6 +8,7 @@ import com.gabriaum.btgpactual.api.domain.model.CustomerOrders;
 import com.gabriaum.btgpactual.api.domain.model.Order;
 import com.gabriaum.btgpactual.api.domain.model.TotalOrders;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,15 @@ public class OrderRepositoryAdapter implements OrderRepositoryAdapterPort {
     @Override
     public CustomerOrders getCustomerOrders(String customerId) {
         var orders = repository.findAllByCustomerId(customerId);
+        if (orders.isEmpty())
+            throw new CustomerNotFoundException(customerId);
+
+        return orderMapper.toCustomerOrders(customerId, orders);
+    }
+
+    @Override
+    public CustomerOrders getCustomerOrders(String customerId, Integer page, Integer size) {
+        var orders = repository.findAllByCustomerIdOrderByCreatedAtDesc(customerId, PageRequest.of(page, size));
         if (orders.isEmpty())
             throw new CustomerNotFoundException(customerId);
 

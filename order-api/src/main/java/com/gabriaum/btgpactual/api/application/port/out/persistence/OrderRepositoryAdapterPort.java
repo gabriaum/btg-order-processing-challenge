@@ -6,6 +6,7 @@ import com.gabriaum.btgpactual.api.domain.model.TotalOrders;
 
 public interface OrderRepositoryAdapterPort {
     CustomerOrders getCustomerOrders(String customerId);
+    CustomerOrders getCustomerOrders(String customerId, Integer page, Integer size);
     Order getOrder(String orderId);
     TotalOrders getTotalOrders(String customerId);
     TotalOrders getTotalOrders();
